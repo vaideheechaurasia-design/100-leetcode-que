@@ -1,13 +1,14 @@
 class Solution {
     public boolean divideArray(int[] nums) {
-        HashMap<Integer,Integer> map = new HashMap<>();
+        HashSet<Integer> set = new HashSet<>();
 
         for(int i : nums){
-           map.put(i, map.getOrDefault(i,0)+1);
+            if(set.contains(i)){
+                set.remove(i);
+            }else{
+                set.add(i);
+            }
         }
-        for(int i : map.values()){
-            if(i%2 != 0) return false;
-        }
-        return true;
+        return set.isEmpty();
     }
 }
