@@ -4,7 +4,7 @@ class Solution {
         int ans[] = new int[n];
         int index = 0;
 
-        //1. smaller elements
+        //1. Smaller elements
         for(int i=0; i<n; i++){
             if(nums[i] < pivot){
                 ans[index] = nums[i];
